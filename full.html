@@ -481,12 +481,85 @@
   .flow-split .comm-arrow { font-size: 16px; line-height: 1; }
   .flow-split .flow-img img { width: 100%; max-height: 62vh; object-fit: contain; display: block; border-radius: 12px; }
   @media (max-width: 860px) { .flow-split { grid-template-columns: 1fr; } }
+
+  /* NIEMANLAB 2027 — five-column prediction table */
+  .nieman-slide .slide-header,
+  .nieman-slide .slide-body {
+    max-width: 1680px;
+  }
+  .nieman-slide .slide-header { padding: 22px 28px 0; }
+  .nieman-slide .section-title { font-size: clamp(24px, 2.8vw, 34px); }
+  .nieman-slide .slide-body {
+    padding: 16px 28px 28px;
+    overflow: hidden;
+  }
+  .nieman-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-top: 10px;
+  }
+  .nieman-table th,
+  .nieman-table td {
+    vertical-align: top;
+    text-align: left;
+    padding: 15px 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .nieman-table th {
+    background: rgba(49,82,128,.08);
+    color: var(--accent);
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .nieman-table td {
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .nieman-table tr.nieman-thesis td {
+    background: rgba(176,132,46,.08);
+    font-weight: 700;
+    font-size: 16.5px;
+    line-height: 1.5;
+  }
+  .nieman-table a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .nieman-table a:hover,
+  .nieman-table a:focus-visible {
+    color: var(--accent2);
+  }
+  @media (max-width: 1280px) {
+    .nieman-slide .slide-header,
+    .nieman-slide .slide-body { padding-left: 16px; padding-right: 16px; }
+    .nieman-table th { font-size: 14.5px; }
+    .nieman-table td,
+    .nieman-table tr.nieman-thesis td { font-size: 13.5px; }
+    .nieman-table th,
+    .nieman-table td { padding: 8px 8px; }
+  }
+  @media (max-height: 800px) {
+    .nieman-slide .slide-header { padding-top: 14px; }
+    .nieman-slide .slide-body { padding-top: 10px; padding-bottom: 16px; }
+    .nieman-table th { font-size: 14px; }
+    .nieman-table td,
+    .nieman-table tr.nieman-thesis td { font-size: 13.5px; line-height: 1.4; }
+    .nieman-table th,
+    .nieman-table td { padding: 8px 8px; }
+  }
 </style>
 </head>
 <body>
 
 <div id="progress"></div>
-<span id="badge">1 / 24</span>
+<span id="badge">1 / 25</span>
 
 <div id="deck">
 
@@ -937,6 +1010,70 @@
       </div>
     </div>
     <div class="insight-blue" style="margin-top:18px">中央社新聞什麼主題都有，<strong>路由很難切乾淨</strong>。還有多細緻化的作法減少發生 zero hit 的況。</div>
+  </div>
+</div>
+
+<!-- NEW: NiemanLab 2027新聞業預測 -->
+<div class="slide nieman-slide">
+  <div class="slide-header">
+    <h2 class="section-title">NiemanLab 2027<span>新聞業預測</span></h2>
+  </div>
+  <div class="slide-body">
+    <table class="nieman-table">
+      <thead>
+        <tr>
+          <th>1. 賣第一手事實與憑據</th>
+          <th>2. Bot 客戶與按次計費</th>
+          <th>3. 主動進對話（A2A）</th>
+          <th>4. 槓鈴策略與去綁定</th>
+          <th>5. 內容業集體協定</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="nieman-thesis">
+          <td><strong>從成稿轉向可核對事實庫</strong></td>
+          <td><strong>從導流轉向 MCP 按次收費</strong></td>
+          <td><strong>從被動查庫轉向帶 Agent 進場</strong></td>
+          <td><strong>結構化給 AI、現場留給人</strong></td>
+          <td><strong>從單家自建轉向共用標準</strong></td>
+        </tr>
+        <tr>
+          <td><a href="https://www.niemanlab.org/2026/12/own-the-immaculate-bit/" target="_blank" rel="noopener noreferrer">把「第一筆位元」掌握在自己手裡</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/the-return-of-the-direct-relationship/" target="_blank" rel="noopener noreferrer">直接關係的回歸</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/newsroom-ai-agents-should-help-people-talk-about-the-news/" target="_blank" rel="noopener noreferrer">新聞室的 AI 代理人，應該幫人討論新聞</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/the-best-things-cant-be-summarized/" target="_blank" rel="noopener noreferrer">最好的東西無法被摘要</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/the-protocol-powers-the-medium-that-is-the-message/" target="_blank" rel="noopener noreferrer">協定驅動媒介，這就是訊息</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://www.niemanlab.org/2026/12/the-article-is-dead-long-live-the-infrastructure/" target="_blank" rel="noopener noreferrer">文章已死，資訊基礎設施萬歲</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/publishers-will-start-seeing-bots-as-customers/" target="_blank" rel="noopener noreferrer">出版者會開始把 bot 當成客戶</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/another-ai-future-is-possible/" target="_blank" rel="noopener noreferrer">另一種 AI 未來是可能的</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/newsrooms-lean-into-choice-in-the-face-of-ai/" target="_blank" rel="noopener noreferrer">面對 AI，新聞室把選擇當成招牌</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/cooperation-is-the-new-competition/" target="_blank" rel="noopener noreferrer">合作是新的競爭</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://www.niemanlab.org/2026/12/news-organizations-will-finally-understand-the-value-of-what-they-produce/" target="_blank" rel="noopener noreferrer">新聞機構終於會理解自己產出的價值</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/agentic-wallets-will-open-a-new-market-for-journalism/" target="_blank" rel="noopener noreferrer">Agent 錢包會為新聞打開新市場</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/lets-build-a-corporation-for-public-spirited-ai/" target="_blank" rel="noopener noreferrer">打造具公共精神的 AI 組織</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/journalism-escapes-the-ai-subsidy-trap/" target="_blank" rel="noopener noreferrer">新聞業要逃出 AI 補貼陷阱</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/stronger-together-with-a-people-first-internet/" target="_blank" rel="noopener noreferrer">以人為本的網路，讓我們團結更強</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://www.niemanlab.org/2026/12/once-upon-a-paywall-a-fairy-tale-of-ai-fair-use-and-journalism/" target="_blank" rel="noopener noreferrer">從前從前有道付費牆：AI、合理使用與新聞的童話</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/publishers-can-band-together-in-the-ai-mediated-information-universe-and-win/" target="_blank" rel="noopener noreferrer">出版者可以在 AI 中介的資訊宇宙裡聯手，而且贏</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/subscriptions-in-a-world-of-agents/" target="_blank" rel="noopener noreferrer">agent 時代的訂閱</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/newsrooms-will-choose-open-ai-models-that-do-less/" target="_blank" rel="noopener noreferrer">新聞室會選擇做得較少的開放 AI 模型</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/news-orgs-steer-ai-development-away-from-big-techs-capture/" target="_blank" rel="noopener noreferrer">新聞機構要把 AI 發展從大型科技的掌控中拉回來</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://www.niemanlab.org/2026/12/the-battle-for-information-will-be-fought-on-the-field-of-rewriting-memory/" target="_blank" rel="noopener noreferrer">資訊之戰將在改寫記憶的戰場上開打</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/the-year-journalism-builds-its-own-tech-stack/" target="_blank" rel="noopener noreferrer">新聞業打造自己技術基礎設施的一年</a></td>
+          <td><a href="https://www.niemanlab.org/2026/12/newsrooms-bridge-the-gap-between-good-enough-and-an-answer-users-can-trust/" target="_blank" rel="noopener noreferrer">新聞室要補上「夠用」與「可信答案」之間的落差</a></td>
+          <td></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </div>
 
